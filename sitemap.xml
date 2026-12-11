@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://getkrowd-del.github.io/kevins-sports-bar/events/</loc>
+    <lastmod>2026-12-11T22:15:39.033Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://getkrowd-del.github.io/kevins-sports-bar/parties/</loc>
     <lastmod>2026-12-11T22:15:31.832Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -53,11 +58,6 @@
   <url>
     <loc>https://getkrowd-del.github.io/kevins-sports-bar/foodmenu/</loc>
     <lastmod>2026-12-11T22:14:16.676Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://getkrowd-del.github.io/kevins-sports-bar/events/</loc>
-    <lastmod>2026-12-11T22:14:08.894Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
 </urlset>
