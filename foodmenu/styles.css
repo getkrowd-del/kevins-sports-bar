@@ -142,6 +142,16 @@ nav{position:sticky;top:0;z-index:1000;background:var(--navy-dk);border-bottom:3
 .m-heart:after{content:"Save in VIP Menu";position:absolute;bottom:calc(100% + 8px);right:0;background:#fff;color:var(--navy);font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
 .m-heart:hover:after,.m-heart:focus-visible:after{opacity:1}
 .m-none{padding:60px 20px;text-align:center;color:var(--muted);font-size:18px}
+/* 86'd items */
+.m-out .ph img{filter:grayscale(1);opacity:.45}
+.m-card.m-out:hover{transform:none;box-shadow:none}
+.m-card.m-out:hover .ph img{transform:none}
+.m-out .m-name,.m-out .m-price,.m-out .m-desc{opacity:.55}
+.m-out .m-price{text-decoration:line-through}
+.m-so{display:inline-block;background:var(--red);color:#fff;font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px}
+.m-card.m-out .ph{position:relative}
+.m-card .m-so{position:absolute;bottom:0;left:0;z-index:2}
+.m-row .m-so{grid-column:1/2;justify-self:start}
 .m-note{color:rgba(255,255,255,.5);font-size:14px;text-align:center;margin-top:50px}
 .m-app{background:var(--light);color:var(--navy);padding:100px max(5vw,20px)}
 .m-app-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:center}
