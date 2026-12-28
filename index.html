@@ -706,62 +706,6 @@
 })();
 </script>
 
-<!-- ===== Sips & Snacks with Psychics – event popup (auto-hides after Jan 22, 2027 9 PM ET) ===== -->
-<div data-section="psychic-popup">
 
-<div id="psyModal" role="dialog" aria-modal="true" aria-labelledby="psTitle" aria-hidden="true">
-  <div class="ps-box">
-    <button class="ps-x" type="button" aria-label="Close" data-ps-close>✕</button>
-    <a class="ps-img" href="https://tickets.eatdrinklocals.com/index.cfm/1035/4" target="_blank" rel="noopener" aria-label="Buy tickets for Sips and Snacks with Psychics"><img src="https://krowdimg.b-cdn.net/kevinssportsbar/Mystical%20Sips%20%26%20Snacks%20Psychic%20Night.png" alt="Mystical Sips &amp; Snacks Psychic Night at Kevin's Sports Bar, Friday January 22, 2027, 6 to 9 PM, $25 ticket"></a>
-    <div class="ps-bd" data-ps-go>
-      <span class="ps-tag">Special Event</span>
-      <h2 id="psTitle">Sips &amp; Snacks <span>with Psychics</span></h2>
-      <div class="ps-when">Friday, Jan 22 · 6 – 9 PM</div>
-      <div class="ps-cd" id="psCd"></div>
-      <ul class="ps-list">
-        <li>Group psychic reading</li>
-        <li>Complimentary 'Sip'</li>
-        <li>Game Day Bites</li>
-        <li>Spirit Tasting</li>
-        <li>Music by EFAK</li>
-      </ul>
-      <div class="ps-price"><b>$25</b><span>Ticket</span></div>
-      <p class="ps-note">Space is limited. Predict your future, then grab your seat.</p>
-      <a class="ps-buy" href="https://tickets.eatdrinklocals.com/index.cfm/1035/4" target="_blank" rel="noopener">Buy Tickets</a>
-      <button class="ps-later" type="button" data-ps-close>Maybe later</button>
-    </div>
-  </div>
-</div>
-<button id="psyBadge" type="button" aria-label="Sips and Snacks with Psychics – get tickets">
-  <img src="https://krowdimg.b-cdn.net/kevinssportsbar/Mystical%20Sips%20%26%20Snacks%20Psychic%20Night.png" alt="">
-  <span>🔮 Get Tickets</span>
-</button>
-<script>
-(function(){
-  var TICKETS='https://tickets.eatdrinklocals.com/index.cfm/1035/4';
-  var END=Date.UTC(2027,0,23,2,0,0);   /* Jan 22, 2027 9:00 PM Eastern */
-  var EVENT=Date.UTC(2027,0,22,23,0,0); /* Jan 22, 2027 6:00 PM Eastern */
-  var KEY='kevins_psychic_popup',DAY=864e5;
-  var now=Date.now(),m=document.getElementById('psyModal'),b=document.getElementById('psyBadge'),last=null;
-  if(!m||!b)return;
-  if(now>=END){m.parentNode.removeChild(m);b.parentNode.removeChild(b);return;}
-  function seen(){try{var t=+localStorage.getItem(KEY);return t>0&&now-t<DAY;}catch(e){return false;}}
-  function mark(){try{localStorage.setItem(KEY,String(Date.now()));}catch(e){}}
-  var cd=document.getElementById('psCd'),d=Math.ceil((EVENT-now)/DAY);
-  cd.textContent=now>=EVENT?'Happening now!':d<=1?'Tomorrow night!':d+' days to go';
-  if(now>=EVENT-36e5*18&&now<EVENT)cd.textContent='Tonight!';
-  function open(){last=document.activeElement;m.classList.add('open');m.setAttribute('aria-hidden','false');b.classList.remove('show');document.body.style.overflow='hidden';mark();var x=m.querySelector('.ps-buy');if(x)x.focus();}
-  function close(){m.classList.remove('open');m.setAttribute('aria-hidden','true');b.classList.add('show');document.body.style.overflow='';if(last&&last.focus)last.focus();}
-  Array.prototype.forEach.call(m.querySelectorAll('[data-ps-close]'),function(el){el.addEventListener('click',function(e){e.stopPropagation();close();});});
-  m.querySelector('[data-ps-go]').addEventListener('click',function(e){if(e.target.closest('a,button'))return;window.open(TICKETS,'_blank','noopener');});
-  m.addEventListener('click',function(e){if(e.target===m)close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close();});
-  b.addEventListener('click',open);
-  var force=/[?&]psychic=1/.test(location.search);
-  if(force||!seen())setTimeout(open,force?300:2000);else b.classList.add('show');
-})();
-</script>
-</div>
-<!-- ===== /Psychic popup ===== -->
 </body>
 </html>
